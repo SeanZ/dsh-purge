@@ -1,3 +1,17 @@
+# 1.7.26
+
+- 仅思考响应（reasoning-only）不再被当成"任务完成"：新增 `lib/continue-retry.js`，按 finish 原因判定是否需要续跑（#347）。
+- NEXT 桌面：排除项只限四条官方 shell 操作（9325ffd）；移动端须知与 NEXT 诊断修正（4c5f608）。
+- 旧权限迁移边界（pnpm 场景）修正；HTTP 错误详情复用同一套「不适用」证据（b161b53）。
+- 首页增加 Stars / Forks 与可核实的 GitTrend 日榜徽章（#354）。
+
+# 1.7.25
+
+- 桌面更新与诊断入口（#344）：尊重 desktop CLI 归属，恢复经校验的工作区迁移，保留仅 owner 可读的诊断信息；更新失败会在回滚前先被演练。
+- 面板认证（#335）：DSH 0.2.3 下 owner 准入按调用方 fiber 解析 `connection.authentication`，不再因取不到凭证而 401。
+- 权限恢复在 Linux 与桌面 runner 上都会跑（470a5ae）；包归属校验（e7f7d1d）。
+- 依赖锁（#342）：`package-lock.json` 的版本字段与 `package.json` 1.7.24 对齐。
+
 # 1.7.24
 
 **破坏性变更**：移除 14 条权限 / 沙箱 / 审批宿主补丁（#292）。宿主补丁总数 88 → **74**。
