@@ -21,3 +21,7 @@ complete段在捕获前组合附加内容，覆盖晚挂载与不同服务实例
 
 
 实际alpha.3标准包profile验证发现首个owner管理请求503：installWebServer使用webServer子作用域处理请求，但原预热发生在父作用域。现在在实际路由子作用域primeOwnerScope，首次匿名401/owner200均验证；新增异步注入就绪回归，20项owner/实例隔离测试通过。没有降低鉴权或绕过owner判断。
+
+## 0.3.0-alpha.1 / Purge 1.7.26
+
+合并上游 1.7.26（`a4e6c51`），保留 Web 实例维护隔离、complete 组合与路由子作用域 owner 鉴权预热。DSH 0.3.0-alpha.1 将 `Session.deriveMessages()` 从 `@deepseek-ai/dsh-session` 拆分至 `@deepseek-ai/dsh-session-store`，新增 `session-derive` 目标键（优先命中 `dsh-session-store`，旧宿主回退 `dsh-session`）修复 `#58 REWIND_SKIP_DERIVE` 的 `hit_mismatch`，并新增回归测试 `test/session-derive-030.test.mjs`。隔离 0.3.0-alpha.1 离线 `--apply` + 单次启动后实测 56 applied / 0 pending / 0 drifted / 5 superseded，匿名 401 / owner 200 通过。
