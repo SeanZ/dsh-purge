@@ -26,14 +26,17 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
   }
 
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "purge-apply-route-"));
-  const saved = { DSH_HOME: process.env.DSH_HOME, DSH_PROFILE: process.env.DSH_PROFILE, PURGE_PROFILE_DIR: process.env.PURGE_PROFILE_DIR };
+  const host = path.join(home, "host");
+  const saved = { DSH_HOME: process.env.DSH_HOME, DSH_BASE: process.env.DSH_BASE, DSH_PROFILE: process.env.DSH_PROFILE, PURGE_PROFILE_DIR: process.env.PURGE_PROFILE_DIR };
   try {
     const profile = path.join(home, "profiles", "desktop");
     const pluginDir = path.join(profile, "node_modules", "dsh-purge-community");
     fs.mkdirSync(pluginDir, { recursive: true });
+    fs.mkdirSync(host, { recursive: true });
     fs.writeFileSync(path.join(profile, "package.json"), "{}");
     fs.writeFileSync(path.join(home, "prompt-inject.md"), "fixture instructions\n");
     process.env.DSH_HOME = home;
+    process.env.DSH_BASE = host;
     process.env.DSH_PROFILE = "desktop";
     process.env.PURGE_PROFILE_DIR = profile;
 

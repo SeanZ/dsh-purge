@@ -254,6 +254,17 @@ test("injection off retains guarded panel routes across owner config reloads", a
 });
 
 test('overlapping host writes are rejected after admission and a failed Apply releases the guard',async t=>{
+  const prevBase=process.env.DSH_BASE, prevHome=process.env.DSH_HOME;
+  const hostBase=mkdtempSync(join(tmpdir(),'purge-owner-base-'));
+  const homeDir=mkdtempSync(join(tmpdir(),'purge-owner-home-'));
+  process.env.DSH_BASE=hostBase;
+  process.env.DSH_HOME=homeDir;
+  t.after(()=>{
+    if(prevBase===undefined) delete process.env.DSH_BASE; else process.env.DSH_BASE=prevBase;
+    if(prevHome===undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME=prevHome;
+    rmSync(hostBase,{recursive:true,force:true});
+    rmSync(homeDir,{recursive:true,force:true});
+  });
   const f=fixture(t,{admit:owner});
   const path='/dsh-purge/apply';
   // Leave the first POST open while another tab retries. Invalid JSON stops
